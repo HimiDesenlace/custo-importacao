@@ -1,0 +1,137 @@
+import { useMemo, useState } from "react";
+import { calculateImportCost, validateInput, type ImportInput } from "./lib/importCost.ts";
+import { parseDecimal } from "./lib/parse.ts";
+import { Field } from "./components/Field.tsx";
+import { Breakdown } from "./components/Breakdown.tsx";
+
+type FormState = Record<
+  "merchandiseValue" | "freight" | "insurance" | "exchangeRate" | "otherExpensesBRL" | "quantity" | "ii" | "ipi" | "pis" | "cofins" | "icms",
+  string
+>;
+
+/** Cenário FICTÍCIO só para a tela não abrir vazia. As alíquotas são ilustrativas, não oficiais. */
+const EXAMPLE: FormState = {
+  merchandiseValue: "1000",
+  freight: "100",
+  insurance: "10",
+  exchangeRate: "5",
+  otherExpensesBRL: "200",
+  quantity: "100",
+  ii: "10",
+  ipi: "5",
+  pis: "2",
+  cofins: "9",
+  icms: "18",
+};
+
+const EMPTY: FormState = {
+  merchandiseValue: "",
+  freight: "",
+  insurance: "",
+  exchangeRate: "1",
+  otherExpensesBRL: "",
+  quantity: "",
+  ii: "",
+  ipi: "",
+  pis: "",
+  cofins: "",
+  icms: "",
+};
+
+function toInput(form: FormState): ImportInput {
+  return {
+    merchandiseValue: parseDecimal(form.merchandiseValue, 0),
+    freight: parseDecimal(form.freight, 0),
+    insurance: parseDecimal(form.insurance, 0),
+    exchangeRate: parseDecimal(form.exchangeRate),
+    otherExpensesBRL: parseDecimal(form.otherExpensesBRL, 0),
+    quantity: form.quantity.trim() ? parseDecimal(form.quantity) : undefined,
+    rates: {
+      ii: parseDecimal(form.ii),
+      ipi: parseDecimal(form.ipi),
+      pis: parseDecimal(form.pis),
+      cofins: parseDecimal(form.cofins),
+      icms: parseDecimal(form.icms),
+    },
+  };
+}
+
+export function App() {
+  const [form, setForm] = useState<FormState>(EXAMPLE);
+  const set = (key: keyof FormState) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+
+  const input = useMemo(() => toInput(form), [form]);
+  const errors = useMemo(() => validateInput(input), [input]);
+  const result = Object.keys(errors).length === 0 ? calculateImportCost(input) : null;
+
+  return (
+    <div className="page">
+      <header className="hero">
+        <div>
+          <p className="eyebrow">Comércio Exterior · estimativa didática</p>
+          <h1>Quanto custa, de verdade, importar?</h1>
+          <p className="lead">
+            Informe o valor da mercadoria, o frete, o seguro e as alíquotas. A calculadora monta o valor aduaneiro e
+            a cascata de tributos (II, IPI, PIS, COFINS e ICMS) até o custo total.
+          </p>
+        </div>
+      </header>
+
+      <div className="disclaimer" role="note">
+        <strong>Atenção:</strong> isto é uma <b>estimativa simplificada para fins de estudo</b>, não um cálculo
+        oficial. Alíquotas variam por NCM, regime tributário, estado e benefícios fiscais, e há outras despesas
+        (taxas, armazenagem, despachante) não modeladas aqui. Confirme sempre com um despachante aduaneiro ou contador.
+      </div>
+
+      <main className="grid">
+        <section className="card">
+          <div className="card-head">
+            <h2>Dados da operação</h2>
+            <div className="actions">
+              <button type="button" onClick={() => setForm(EXAMPLE)}>Exemplo</button>
+              <button type="button" onClick={() => setForm(EMPTY)}>Limpar</button>
+            </div>
+          </div>
+
+          <h3>Valores na moeda da negociação</h3>
+          <div className="fields">
+            <Field id="merchandiseValue" label="Mercadoria (FOB)" value={form.merchandiseValue} onChange={set("merchandiseValue")} error={errors.merchandiseValue} />
+            <Field id="freight" label="Frete internacional" value={form.freight} onChange={set("freight")} error={errors.freight} />
+            <Field id="insurance" label="Seguro internacional" value={form.insurance} onChange={set("insurance")} error={errors.insurance} />
+            <Field id="exchangeRate" label="Cotação (R$ por unidade)" value={form.exchangeRate} onChange={set("exchangeRate")} hint="Use 1 se digitou em reais" error={errors.exchangeRate} />
+          </div>
+
+          <h3>Em reais</h3>
+          <div className="fields">
+            <Field id="otherExpensesBRL" label="Outras despesas aduaneiras" value={form.otherExpensesBRL} onChange={set("otherExpensesBRL")} suffix="R$" hint="Entram na base do ICMS" error={errors.otherExpensesBRL} />
+            <Field id="quantity" label="Quantidade (opcional)" value={form.quantity} onChange={set("quantity")} suffix="un." error={errors.quantity} />
+          </div>
+
+          <h3>Alíquotas informadas por você</h3>
+          <div className="fields rates">
+            <Field id="ii" label="II" value={form.ii} onChange={set("ii")} suffix="%" error={errors.ii} />
+            <Field id="ipi" label="IPI" value={form.ipi} onChange={set("ipi")} suffix="%" error={errors.ipi} />
+            <Field id="pis" label="PIS-Imp." value={form.pis} onChange={set("pis")} suffix="%" error={errors.pis} />
+            <Field id="cofins" label="COFINS-Imp." value={form.cofins} onChange={set("cofins")} suffix="%" error={errors.cofins} />
+            <Field id="icms" label="ICMS" value={form.icms} onChange={set("icms")} suffix="%" error={errors.icms} />
+          </div>
+          <p className="note">Os valores do botão “Exemplo” são fictícios e servem só para demonstrar a conta.</p>
+        </section>
+
+        <section className="card result" aria-live="polite">
+          <h2>Composição estimada</h2>
+          {result ? (
+            <Breakdown result={result} />
+          ) : (
+            <p className="empty">Corrija os campos destacados para ver o cálculo.</p>
+          )}
+        </section>
+      </main>
+
+      <footer className="foot">
+        Fórmula usada: VA = (mercadoria + frete + seguro) × cotação · II = VA × II% · IPI = (VA + II) × IPI% · PIS e
+        COFINS = VA × alíquota · ICMS “por dentro” = (VA + tributos + despesas) ÷ (1 − ICMS%) × ICMS%.
+      </footer>
+    </div>
+  );
+}
