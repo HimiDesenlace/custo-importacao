@@ -4,13 +4,24 @@ import { parseDecimal } from "./lib/parse.ts";
 import { Field } from "./components/Field.tsx";
 import { Breakdown } from "./components/Breakdown.tsx";
 import { breakdownSummary } from "./lib/summary.ts";
+import { formFromOperacao, toField, type CostFormState } from "./lib/handoffForm.ts";
+import { formatRate } from "./lib/ncm.ts";
 import { NcmLookup } from "./components/NcmLookup.tsx";
-import { AppBar, ShortcutsDialog, copyWithToast, useToast, useShortcuts, useTheme } from "kit-ui-portfolio";
+import {
+  AppBar,
+  HandoffBanner,
+  PtaxPanel,
+  ShortcutsDialog,
+  copyWithToast,
+  useHandoff,
+  usePtax,
+  useToast,
+  useShortcuts,
+  useTheme,
+  validateOperacaoParaCusto,
+} from "kit-ui-portfolio";
 
-type FormState = Record<
-  "merchandiseValue" | "freight" | "insurance" | "exchangeRate" | "otherExpensesBRL" | "quantity" | "ii" | "ipi" | "pis" | "cofins" | "icms",
-  string
->;
+type FormState = CostFormState;
 
 /** Cenário FICTÍCIO só para a tela não abrir vazia. As alíquotas são ilustrativas, não oficiais. */
 const EXAMPLE: FormState = {
@@ -69,6 +80,8 @@ export function App() {
   const { theme, toggle: toggleTheme } = useTheme();
   const [help, setHelp] = useState(false);
   const notify = useToast();
+  const ptax = usePtax("USD");
+  const incoming = useHandoff({ para: "custo-importacao", tipo: "operacao" }, validateOperacaoParaCusto);
   const copy = () => (result ? void copyWithToast(breakdownSummary(result), notify, "Resumo copiado com o aviso didático.") : notify("Corrija os campos para copiar o resumo.", "erro"));
   const shortcuts = [
     { key: "t", label: "Alternar tema claro / escuro", run: toggleTheme },
@@ -100,6 +113,23 @@ export function App() {
         (taxas, armazenagem, despachante) não modeladas aqui. Confirme sempre com um despachante aduaneiro ou contador.
       </div>
 
+      <HandoffBanner
+        result={incoming.result}
+        summary={(op) => (
+          <>
+            {op.descricao || "Operação"}: mercadoria {toField(op.mercadoria)}, frete {toField(op.frete)}, cotação R$ {toField(op.cotacao)}, II{" "}
+            {formatRate(op.aliquotas.ii)}
+            {op.quantidade ? `, ${op.quantidade} un.` : "."}
+          </>
+        )}
+        onAccept={(op) => {
+          setForm(formFromOperacao(op));
+          incoming.done();
+          notify("Dados do simulador aplicados. Confira os campos.");
+        }}
+        onDismiss={incoming.done}
+      />
+
       <main className="grid">
         <section className="card">
           <div className="card-head">
@@ -117,6 +147,15 @@ export function App() {
             <Field id="insurance" label="Seguro internacional" value={form.insurance} onChange={set("insurance")} error={errors.insurance} />
             <Field id="exchangeRate" label="Cotação (R$ por unidade)" value={form.exchangeRate} onChange={set("exchangeRate")} hint="Use 1 se digitou em reais" error={errors.exchangeRate} />
           </div>
+          <PtaxPanel
+            state={ptax.state}
+            current={input.exchangeRate}
+            onUse={(rate) => {
+              set("exchangeRate")(toField(rate));
+              notify("PTAX do dólar aplicada. Você pode editar a cotação.", "info");
+            }}
+            onRefresh={ptax.refresh}
+          />
 
           <h3>Em reais</h3>
           <div className="fields">
@@ -125,7 +164,7 @@ export function App() {
           </div>
 
           <h3>Alíquotas informadas por você</h3>
-          <NcmLookup onPick={(item) => setForm((f) => ({ ...f, ii: String(item.ii).replace(".", ",") }))} />
+          <NcmLookup onPick={(item) => set("ii")(toField(item.ii))} />
           <div className="fields rates">
             <Field id="ii" label="II" value={form.ii} onChange={set("ii")} suffix="%" error={errors.ii} />
             <Field id="ipi" label="IPI" value={form.ipi} onChange={set("ipi")} suffix="%" error={errors.ipi} />
