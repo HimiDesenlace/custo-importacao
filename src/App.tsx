@@ -4,11 +4,7 @@ import { parseDecimal } from "./lib/parse.ts";
 import { Field } from "./components/Field.tsx";
 import { Breakdown } from "./components/Breakdown.tsx";
 import { breakdownSummary } from "./lib/summary.ts";
-import { AppBar } from "./ui/AppBar.tsx";
-import { ShortcutsDialog } from "./ui/ShortcutsDialog.tsx";
-import { copyWithToast, useToast } from "./ui/toast.tsx";
-import { useShortcuts } from "./ui/useShortcuts.ts";
-import { useTheme } from "./ui/useTheme.ts";
+import { AppBar, ShortcutsDialog, copyWithToast, useToast, useShortcuts, useTheme } from "kit-ui-portfolio";
 
 type FormState = Record<
   "merchandiseValue" | "freight" | "insurance" | "exchangeRate" | "otherExpensesBRL" | "quantity" | "ii" | "ipi" | "pis" | "cofins" | "icms",
