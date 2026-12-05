@@ -4,6 +4,13 @@ Calculadora que mostra, passo a passo, como o valor de uma mercadoria importada 
 
 ![Tela do estimador com os dados de entrada à esquerda e a composição do custo à direita](docs/screenshot.png)
 
+<details>
+<summary>Tema escuro</summary>
+
+![Estimador no tema escuro](docs/screenshot-escuro.png)
+
+</details>
+
 > ⚠️ **Estimativa simplificada para fins de estudo, não um cálculo oficial.** As alíquotas dependem da NCM, do regime tributário, do estado (ICMS), de acordos e benefícios fiscais, e existem despesas que não são modeladas aqui (taxa Siscomex, AFRMM, armazenagem, despachante etc.). **Nenhuma alíquota oficial está fixada no código**: quem usa informa todas. Para uma operação real, confirme com um despachante aduaneiro ou contador.
 
 ## Por que fiz
@@ -34,6 +41,13 @@ Exemplo (o mesmo do botão "Exemplo", com valores **fictícios**): US$ 1.000 de 
 | **Custo total** | | **R$ 8.805,79** |
 
 Esse exemplo está nos testes automatizados, conferido à mão.
+
+## Interface
+
+- Mesma barra e identidade visual dos outros apps do portfólio, com tema claro/escuro (atalho **T**) salvo no navegador
+- **Copiar resumo** (atalho **C**): a composição vai em texto puro, já com o aviso de que é estimativa didática
+- Atalhos **E** carrega o exemplo, **L** limpa, **?** mostra a ajuda
+- Resultado anunciado para leitores de tela e estado vazio explicando o que corrigir
 
 ## Stack
 
@@ -73,7 +87,7 @@ test/                   testes unitários
 
 ## Testes
 
-27 testes unitários cobrem, entre outros: o exemplo calculado à mão, a invariante "custo total = soma das partes", tudo zerado (sem divisão por zero), alíquotas zeradas, limites de 0% e 100%, ICMS a 100% rejeitado, arredondamentos de meio centavo, cotação quebrada e leitura de números com vírgula.
+39 testes unitários cobrem, entre outros: o exemplo calculado à mão, a invariante "custo total = soma das partes", tudo zerado (sem divisão por zero), alíquotas zeradas, limites de 0% e 100%, ICMS a 100% rejeitado, arredondamentos de meio centavo, cotação quebrada e leitura de números com vírgula. Mais 2 do resumo copiável (custo unitário só com quantidade, aviso sempre presente) e 10 do kit de interface compartilhado (tema, atalhos, tour e backup).
 
 ## O que aprendi
 
@@ -92,7 +106,7 @@ test/                   testes unitários
 
 ## English summary
 
-**Custo de Importação** is a didactic import landed-cost estimator for Brazil. The user enters merchandise value, freight, insurance, exchange rate and their own tax rates (II, IPI, PIS, COFINS, ICMS); the app computes the customs value and the cascading tax breakdown, including the "tax-inclusive" ICMS base, plus total and per-unit cost. It is a study tool, **not** an official tax calculation, and no official rates are hardcoded. Built with React + TypeScript (Vite); the calculation is a pure, integer-cents TypeScript module covered by 27 Vitest unit tests (edge cases: zeros, rounding, rate limits). Run with `npm install && npm run dev`.
+**Custo de Importação** is a didactic import landed-cost estimator for Brazil. The user enters merchandise value, freight, insurance, exchange rate and their own tax rates (II, IPI, PIS, COFINS, ICMS); the app computes the customs value and the cascading tax breakdown, including the "tax-inclusive" ICMS base, plus total and per-unit cost. It is a study tool, **not** an official tax calculation, and no official rates are hardcoded. Built with React + TypeScript (Vite); the calculation is a pure, integer-cents TypeScript module covered by Vitest unit tests (edge cases: zeros, rounding, rate limits; 39 tests in total). Light/dark theme, keyboard shortcuts and a copyable plain-text summary are shared with the rest of the portfolio. Run with `npm install && npm run dev`.
 
 ## Licença
 
