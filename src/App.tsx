@@ -3,6 +3,12 @@ import { calculateImportCost, validateInput, type ImportInput } from "./lib/impo
 import { parseDecimal } from "./lib/parse.ts";
 import { Field } from "./components/Field.tsx";
 import { Breakdown } from "./components/Breakdown.tsx";
+import { breakdownSummary } from "./lib/summary.ts";
+import { AppBar } from "./ui/AppBar.tsx";
+import { ShortcutsDialog } from "./ui/ShortcutsDialog.tsx";
+import { copyWithToast, useToast } from "./ui/toast.tsx";
+import { useShortcuts } from "./ui/useShortcuts.ts";
+import { useTheme } from "./ui/useTheme.ts";
 
 type FormState = Record<
   "merchandiseValue" | "freight" | "insurance" | "exchangeRate" | "otherExpensesBRL" | "quantity" | "ii" | "ipi" | "pis" | "cofins" | "icms",
@@ -63,9 +69,23 @@ export function App() {
   const input = useMemo(() => toInput(form), [form]);
   const errors = useMemo(() => validateInput(input), [input]);
   const result = Object.keys(errors).length === 0 ? calculateImportCost(input) : null;
+  const { theme, toggle: toggleTheme } = useTheme();
+  const [help, setHelp] = useState(false);
+  const notify = useToast();
+  const copy = () => (result ? void copyWithToast(breakdownSummary(result), notify, "Resumo copiado com o aviso didático.") : notify("Corrija os campos para copiar o resumo.", "erro"));
+  const shortcuts = [
+    { key: "t", label: "Alternar tema claro / escuro", run: toggleTheme },
+    { key: "?", label: "Abrir esta ajuda", run: () => setHelp(true) },
+    { key: "e", label: "Carregar o exemplo fictício", run: () => { setForm(EXAMPLE); notify("Exemplo carregado.", "info"); } },
+    { key: "l", label: "Limpar o formulário", run: () => { setForm(EMPTY); document.getElementById("merchandiseValue")?.focus(); } },
+    { key: "c", label: "Copiar o resumo do cálculo", run: copy },
+  ];
+  useShortcuts(shortcuts);
 
   return (
-    <div className="page">
+    <>
+    <AppBar name="Custo de Importação" mark="CI" theme={theme} onTheme={toggleTheme} onHelp={() => setHelp(true)} />
+    <div className="page" id="conteudo" tabIndex={-1}>
       <header className="hero">
         <div>
           <p className="eyebrow">Comércio Exterior · estimativa didática</p>
@@ -119,11 +139,16 @@ export function App() {
         </section>
 
         <section className="card result" aria-live="polite">
-          <h2>Composição estimada</h2>
+          <div className="card-head">
+            <h2>Composição estimada</h2>
+            <div className="actions">
+              <button type="button" onClick={copy} disabled={!result} title="Copiar resumo (C)">Copiar resumo</button>
+            </div>
+          </div>
           {result ? (
             <Breakdown result={result} />
           ) : (
-            <p className="empty">Corrija os campos destacados para ver o cálculo.</p>
+            <div className="ui-empty"><b>Corrija os campos destacados para ver o cálculo.</b><span>Cada campo com problema mostra o motivo logo abaixo.</span></div>
           )}
         </section>
       </main>
@@ -133,5 +158,7 @@ export function App() {
         COFINS = VA × alíquota · ICMS “por dentro” = (VA + tributos + despesas) ÷ (1 − ICMS%) × ICMS%.
       </footer>
     </div>
+    <ShortcutsDialog open={help} onClose={() => setHelp(false)} items={shortcuts} />
+    </>
   );
 }
