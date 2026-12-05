@@ -1,0 +1,393 @@
+{
+ "atualizadoEm": "2026-12-05",
+ "fontes": [
+  {
+   "nome": "Camex/MDIC — Anexos I a X da Resolução Gecex nº 272/2021 (planilha atualizada em 25/11/2026)",
+   "url": "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes"
+  },
+  {
+   "nome": "Siscomex Classif — Nomenclatura NCM pública (vigente em 05/12/2026)",
+   "url": "https://portalunico.siscomex.gov.br/classif/"
+  }
+ ],
+ "regra": "ii = alíquota aplicada do Anexo II quando a NCM aparece lá; senão, a TEC do Anexo I. Outras exceções (LETEC, Ex-tarifários, quotas, desabastecimento, acordos) não são aplicadas, só sinalizadas.",
+ "itens": [
+  {
+   "ncm": "8517.13.00",
+   "nome": "Celulares (smartphones)",
+   "posicao": "Aparelhos telefônicos, incluindo os telefones inteligentes (smartphones) e outros telefones para redes celulares ou para outras redes sem fio; outros aparelhos para a transmissão ou recepção de voz, imagens ou outros dados, incluindo os aparelhos para comunicação em redes por fio ou redes sem fio (tal como uma rede local (LAN) ou uma rede de área estendida (longa distância) (WAN)), exceto os aparelhos das posições 84.43, 85.25, 85.27 ou 85.28.",
+   "descricao": "Telefones inteligentes (smartphones)",
+   "tec": 16.0,
+   "ii": 16.0,
+   "bitbk": "BIT",
+   "excecoes": []
+  },
+  {
+   "ncm": "8471.30.12",
+   "nome": "Notebooks (menos de 3,5 kg)",
+   "posicao": "Máquinas automáticas para processamento de dados e suas unidades; leitores magnéticos ou ópticos, máquinas para registrar dados em suporte sob forma codificada, e máquinas para processamento desses dados, não especificadas nem compreendidas noutras posições.",
+   "descricao": "De peso inferior a 3,5 kg, com tela de área superior a 140 cm2, mas inferior a 560 cm2",
+   "tec": 16.0,
+   "ii": 16.0,
+   "bitbk": "BIT",
+   "excecoes": []
+  },
+  {
+   "ncm": "8471.60.52",
+   "nome": "Teclados de computador",
+   "posicao": "Máquinas automáticas para processamento de dados e suas unidades; leitores magnéticos ou ópticos, máquinas para registrar dados em suporte sob forma codificada, e máquinas para processamento desses dados, não especificadas nem compreendidas noutras posições.",
+   "descricao": "Teclados",
+   "tec": 10.8,
+   "ii": 10.8,
+   "bitbk": "BIT",
+   "excecoes": [
+    "Anexo VI"
+   ]
+  },
+  {
+   "ncm": "8518.30.00",
+   "nome": "Fones de ouvido",
+   "posicao": "Microfones e seus suportes; alto-falantes (altifalantes), mesmo montados nas suas caixas (colunas); fones de ouvido (auscultadores e auriculares*), mesmo combinados com um microfone, e conjuntos ou sortidos constituídos por um microfone e um ou mais alto-falantes (altifalantes); amplificadores elétricos de audiofrequência; aparelhos elétricos de amplificação de som.",
+   "descricao": "Fones de ouvido (Auscultadores e auriculares*), mesmo combinados com um microfone, e conjuntos ou sortidos constituídos por um microfone e um ou mais alto-falantes (altifalantes)",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8504.40.10",
+   "nome": "Carregadores de baterias",
+   "posicao": "Transformadores elétricos, conversores elétricos estáticos (retificadores, por exemplo), bobinas de reatância e de autoindução.",
+   "descricao": "Carregadores de acumuladores",
+   "tec": 18.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8544.42.00",
+   "nome": "Cabos elétricos com conector",
+   "posicao": "Fios, cabos (incluindo os cabos coaxiais) e outros condutores, isolados para usos elétricos (incluindo os envernizados ou oxidados anodicamente), mesmo com peças de conexão; cabos de fibras ópticas, constituídos por fibras embainhadas individualmente, mesmo com condutores elétricos ou munidos de peças de conexão.",
+   "descricao": "Munidos de peças de conexão",
+   "tec": 16.0,
+   "ii": 16.0,
+   "bitbk": null,
+   "excecoes": [
+    "Anexo V"
+   ]
+  },
+  {
+   "ncm": "8507.60.00",
+   "nome": "Baterias de íon de lítio",
+   "posicao": "Acumuladores elétricos e seus separadores, mesmo de forma quadrada ou retangular.",
+   "descricao": "De íon de lítio",
+   "tec": 18.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": [
+    "Anexo V"
+   ]
+  },
+  {
+   "ncm": "8528.72.00",
+   "nome": "Televisores coloridos",
+   "posicao": "Monitores e projetores, que não incorporem aparelho receptor de televisão; aparelhos receptores de televisão, mesmo que incorporem um aparelho receptor de radiodifusão ou um aparelho de gravação ou de reprodução de som ou de imagens.",
+   "descricao": "Outros, a cores",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8539.52.00",
+   "nome": "Lâmpadas de LED",
+   "posicao": "Lâmpadas e tubos elétricos de incandescência ou de descarga, incluindo os artigos denominados \"faróis e projetores, em unidades seladas\" e as lâmpadas e tubos de raios ultravioleta ou infravermelhos; lâmpadas de arco; fontes de luz de diodos emissores de luz (LED).",
+   "descricao": "Lâmpadas e tubos de diodos emissores de luz (LED)",
+   "tec": 10.8,
+   "ii": 10.8,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "9405.42.00",
+   "nome": "Luminárias de LED",
+   "posicao": "Luminárias e aparelhos de iluminação (incluindo os projetores), e suas partes, não especificados nem compreendidos noutras posições; anúncios, cartazes ou tabuletas e placas indicadoras, luminosos, e artigos semelhantes, que contenham uma fonte luminosa fixa permanente, e suas partes não especificadas nem compreendidas noutras posições.",
+   "descricao": "Outros, concebidos para serem utilizados unicamente com fontes de luz de diodos emissores de luz (LED)",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8541.43.00",
+   "nome": "Módulos (painéis) solares fotovoltaicos",
+   "posicao": "Dispositivos semicondutores (por exemplo, diodos, transistores, transdutores à base de semicondutores); dispositivos fotossensíveis semicondutores, incluindo as células fotovoltaicas, mesmo montadas em módulos ou em painéis; diodos emissores de luz (LED), mesmo montados com outros diodos emissores de luz (LED); cristais piezelétricos montados.",
+   "descricao": "Células fotovoltaicas montadas em módulos ou em painéis",
+   "tec": 10.8,
+   "ii": 10.8,
+   "bitbk": "BIT",
+   "excecoes": [
+    "Anexo VI",
+    "Anexo VIII"
+   ]
+  },
+  {
+   "ncm": "8415.10.11",
+   "nome": "Ar-condicionado split",
+   "posicao": "Máquinas e aparelhos de ar-condicionado que contenham um ventilador motorizado e dispositivos próprios para modificar a temperatura e a umidade, incluindo as máquinas e aparelhos em que a umidade não seja regulável separadamente.",
+   "descricao": "Do tipo split-system (sistema com elementos separados)",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8516.71.00",
+   "nome": "Cafeteiras e chaleiras elétricas",
+   "posicao": "Aquecedores elétricos de água, incluindo os de imersão; aparelhos elétricos para aquecimento de ambientes, do solo ou para usos semelhantes; aparelhos eletrotérmicos para arranjos do cabelo (por exemplo, secadores de cabelo, frisadores, aquecedores de ferros de frisar) ou para secar as mãos; ferros elétricos de passar; outros aparelhos eletrotérmicos de uso doméstico; resistências de aquecimento, exceto as da posição 85.45.",
+   "descricao": "Aparelhos para preparação de café ou de chá",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8509.40.10",
+   "nome": "Liquidificadores",
+   "posicao": "Aparelhos eletromecânicos com motor elétrico incorporado, de uso doméstico, exceto os aspiradores da posição 85.08.",
+   "descricao": "Liquidificadores",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8516.31.00",
+   "nome": "Secadores de cabelo",
+   "posicao": "Aquecedores elétricos de água, incluindo os de imersão; aparelhos elétricos para aquecimento de ambientes, do solo ou para usos semelhantes; aparelhos eletrotérmicos para arranjos do cabelo (por exemplo, secadores de cabelo, frisadores, aquecedores de ferros de frisar) ou para secar as mãos; ferros elétricos de passar; outros aparelhos eletrotérmicos de uso doméstico; resistências de aquecimento, exceto as da posição 85.45.",
+   "descricao": "Secadores de cabelo",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8516.60.00",
+   "nome": "Fornos, fogareiros e grelhas elétricas",
+   "posicao": "Aquecedores elétricos de água, incluindo os de imersão; aparelhos elétricos para aquecimento de ambientes, do solo ou para usos semelhantes; aparelhos eletrotérmicos para arranjos do cabelo (por exemplo, secadores de cabelo, frisadores, aquecedores de ferros de frisar) ou para secar as mãos; ferros elétricos de passar; outros aparelhos eletrotérmicos de uso doméstico; resistências de aquecimento, exceto as da posição 85.45.",
+   "descricao": "Outros fornos; fogões de cozinha, fogareiros (incluindo as chapas de cocção), grelhas e assadeiras",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8467.21.00",
+   "nome": "Furadeiras elétricas portáteis",
+   "posicao": "Ferramentas pneumáticas, hidráulicas ou com motor (elétrico ou não elétrico) incorporado, de uso manual.",
+   "descricao": "Furadeiras (perfuradoras) de qualquer espécie, incluindo as rotativas",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8205.59.00",
+   "nome": "Ferramentas manuais (outras)",
+   "posicao": "Ferramentas manuais (incluindo os corta-vidros (diamantes de vidraceiro)) não especificadas nem compreendidas noutras posições; lâmpadas ou lamparinas de soldar (maçaricos) e semelhantes; tornos de apertar, sargentos e semelhantes, exceto os acessórios ou partes de máquinas-ferramentas ou de máquinas de corte a jato de água; bigornas; forjas portáteis; mós com armação, manuais ou de pedal.",
+   "descricao": "Outras",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8708.30.90",
+   "nome": "Autopeças: freios e partes (outros)",
+   "posicao": "Partes e acessórios dos veículos automóveis das posições 87.01 a 87.05.",
+   "descricao": "Outros",
+   "tec": 18.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8708.99.90",
+   "nome": "Autopeças: outras partes e acessórios",
+   "posicao": "Partes e acessórios dos veículos automóveis das posições 87.01 a 87.05.",
+   "descricao": "Outros",
+   "tec": 18.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "8712.00.10",
+   "nome": "Bicicletas",
+   "posicao": "Bicicletas e outros ciclos (incluindo os triciclos), sem motor.",
+   "descricao": "Bicicletas",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": [
+    "Anexo V"
+   ]
+  },
+  {
+   "ncm": "9504.50.00",
+   "nome": "Consoles de videogame",
+   "posicao": "Consoles e máquinas de jogos de vídeo, jogos de salão, incluindo os jogos com motor ou outro mecanismo, os bilhares, as mesas especiais para jogos de cassino e os jogos de balizas (pinos) automáticos (boliche), os jogos que funcionem por introdução de moedas, notas (papéis-moeda), cartões de banco, fichas ou por outros meios de pagamento.",
+   "descricao": "Consoles e máquinas de jogos de vídeo, exceto os classificados na subposição 9504.30",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": [
+    "Anexo V"
+   ]
+  },
+  {
+   "ncm": "9503.00.99",
+   "nome": "Brinquedos (outros)",
+   "posicao": "Triciclos, patinetes (trotinetas*), carros de pedais e outros brinquedos semelhantes de rodas; carrinhos para bonecos; bonecos; outros brinquedos; modelos reduzidos e modelos semelhantes para divertimento, mesmo animados; quebra-cabeças (puzzles) de qualquer espécie.",
+   "descricao": "Outros",
+   "tec": 20.0,
+   "ii": 20.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "9506.91.00",
+   "nome": "Equipamentos de ginástica",
+   "posicao": "Artigos e equipamentos para cultura física, ginástica, atletismo, outros esportes (incluindo o tênis de mesa), ou jogos ao ar livre, não especificados nem compreendidos noutras posições deste Capítulo; piscinas, incluindo as infantis.",
+   "descricao": "Artigos e equipamentos para cultura física, ginástica ou atletismo",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "3924.10.00",
+   "nome": "Utensílios de mesa e cozinha de plástico",
+   "posicao": "Serviços de mesa, artigos de cozinha, outros artigos de uso doméstico e artigos de higiene ou de toucador, de plástico.",
+   "descricao": "Serviços de mesa e outros utensílios de mesa ou de cozinha",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "7323.93.00",
+   "nome": "Utensílios domésticos de aço inox",
+   "posicao": "Serviços de mesa, artigos de cozinha e outros artigos de uso doméstico, e suas partes, de ferro fundido, ferro ou aço; palha de ferro ou aço; esponjas, esfregões, luvas e artigos semelhantes para limpeza, polimento ou usos semelhantes, de ferro ou aço.",
+   "descricao": "De aço inoxidável",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "6911.10.10",
+   "nome": "Jogos de jantar de porcelana",
+   "posicao": "Serviços de mesa, artigos de cozinha, outros artigos de uso doméstico e artigos de higiene ou de toucador, de porcelana.",
+   "descricao": "Conjunto (jogo ou aparelho) para jantar, café ou chá, apresentado em embalagem comum",
+   "tec": 20.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "3923.21.90",
+   "nome": "Sacos e sacolas de plástico (etileno)",
+   "posicao": "Artigos de transporte ou de embalagem, de plástico; rolhas, tampas, cápsulas e outros dispositivos para fechar recipientes, de plástico.",
+   "descricao": "Outros",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "3926.90.90",
+   "nome": "Outras obras de plástico",
+   "posicao": "Outras obras de plástico e obras de outras matérias das posições 39.01 a 39.14.",
+   "descricao": "Outras",
+   "tec": 18.0,
+   "ii": 18.0,
+   "bitbk": null,
+   "excecoes": [
+    "Anexo IV"
+   ]
+  },
+  {
+   "ncm": "9403.20.90",
+   "nome": "Móveis de metal (outros)",
+   "posicao": "Outros móveis e suas partes.",
+   "descricao": "Outros",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "9403.70.00",
+   "nome": "Móveis de plástico",
+   "posicao": "Outros móveis e suas partes.",
+   "descricao": "Móveis de plástico",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "6109.10.00",
+   "nome": "Camisetas de algodão (malha)",
+   "posicao": "Camisetas (T-shirts), camisetas interiores (camisolas interiores*), e artigos semelhantes, de malha.",
+   "descricao": "De algodão",
+   "tec": 35.0,
+   "ii": 35.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "6302.60.00",
+   "nome": "Toalhas de algodão (atoalhado)",
+   "posicao": "Roupa de cama, mesa, toucador ou cozinha.",
+   "descricao": "Roupa de toucador ou de cozinha, de tecidos atoalhados (turcos) de algodão",
+   "tec": 35.0,
+   "ii": 35.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "6402.99.90",
+   "nome": "Calçados de borracha ou plástico (outros)",
+   "posicao": "Outro calçado com sola exterior e parte superior de borracha ou plástico.",
+   "descricao": "Outro",
+   "tec": 35.0,
+   "ii": 35.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "4202.92.00",
+   "nome": "Bolsas e mochilas de plástico ou tecido",
+   "posicao": "Baús (arcas) para viagem, malas e maletas, incluindo as maletas de toucador e as maletas e pastas de documentos e para estudantes, os estojos para óculos, binóculos, câmeras fotográficas e de filmar, instrumentos musicais, armas e artigos semelhantes; sacos de viagem, sacos isolantes para gêneros alimentícios e bebidas, bolsas de toucador, mochilas, bolsas, sacolas (sacos para compras), carteiras, porta-moedas, porta-cartões, cigarreiras, tabaqueiras, estojos para ferramentas, bolsas e sacos para artigos de esporte, estojos para frascos ou para joias, caixas para pó de arroz, estojos para ourivesaria e artigos semelhantes, de couro natural ou reconstituído, de folhas de plástico, de matérias têxteis, de fibra vulcanizada ou de cartão, ou recobertos, no todo ou na maior parte, dessas mesmas matérias ou de papel.",
+   "descricao": "Com a superfície exterior de folhas de plástico ou de matérias têxteis",
+   "tec": 35.0,
+   "ii": 35.0,
+   "bitbk": null,
+   "excecoes": []
+  },
+  {
+   "ncm": "3304.99.90",
+   "nome": "Cosméticos e produtos de beleza (outros)",
+   "posicao": "Produtos de beleza ou de maquiagem preparados e preparações para conservação ou cuidados da pele (exceto medicamentos), incluindo as preparações antissolares e os bronzeadores; preparações para manicuros e pedicuros.",
+   "descricao": "Outros",
+   "tec": 18.0,
+   "ii": 16.2,
+   "bitbk": null,
+   "excecoes": [
+    "Anexo IV"
+   ]
+  }
+ ]
+}

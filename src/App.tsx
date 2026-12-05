@@ -4,6 +4,7 @@ import { parseDecimal } from "./lib/parse.ts";
 import { Field } from "./components/Field.tsx";
 import { Breakdown } from "./components/Breakdown.tsx";
 import { breakdownSummary } from "./lib/summary.ts";
+import { NcmLookup } from "./components/NcmLookup.tsx";
 import { AppBar, ShortcutsDialog, copyWithToast, useToast, useShortcuts, useTheme } from "kit-ui-portfolio";
 
 type FormState = Record<
@@ -124,6 +125,7 @@ export function App() {
           </div>
 
           <h3>Alíquotas informadas por você</h3>
+          <NcmLookup onPick={(item) => setForm((f) => ({ ...f, ii: String(item.ii).replace(".", ",") }))} />
           <div className="fields rates">
             <Field id="ii" label="II" value={form.ii} onChange={set("ii")} suffix="%" error={errors.ii} />
             <Field id="ipi" label="IPI" value={form.ipi} onChange={set("ipi")} suffix="%" error={errors.ipi} />
