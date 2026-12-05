@@ -21,7 +21,7 @@ export function NcmLookup({ onPick }: { onPick: (item: NcmItem) => void }) {
         placeholder="Ex.: 8517, luminária, bicicleta"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        aria-controls={`${id}-list`}
+        aria-controls={query.trim() ? `${id}-list` : undefined}
         autoComplete="off"
       />
       {query.trim() && (
